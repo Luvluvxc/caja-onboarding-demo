@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+/*
+ * Tokens del UI kit de Figma (core Aurora): Colores, Tipografía y medidas.
+ * Si el kit cambia un color, se cambia aquí y en ningún otro lugar.
+ */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-transparent: transparent;
+  --color-current: currentColor;
+
+  --color-gris-50: #f8f8f9;
+  --color-gris-100: #f5f7fb;
+  --color-gris-200: #cdd0cf;
+  --color-gris-300: #b4b9b7;
+  --color-gris-500: #828a88;
+  --color-gris-600: #707070;
+  --color-gris-700: #505b58;
+
+  --color-bosque-50: #e8edeb;
+  --color-bosque-100: #d0dad6;
+  --color-bosque-500: #124734;
+  --color-bosque-600: #0e392a;
+  --color-bosque-900: #051510;
+
+  --color-siembras-50: #f3fcf7;
+  --color-siembras-100: #e6f8ee;
+  --color-siembras-200: #ccf0dc;
+  --color-siembras-600: #009041;
+  --color-siembras-700: #006c31;
+  --color-siembras-900: #002410;
+
+  --color-lomas-500: #3dae2b;
+  --color-lomas-900: #12340d;
+  --color-maiz-500: #c2d500;
+
+  --color-naranja-50: #fff9f3;
+  --color-naranja-200: #fce8cc;
+  --color-naranja-300: #f8c580;
+  --color-naranja-500: #f18a00;
+  --color-naranja-800: #794500;
+  --color-naranja-900: #482900;
+
+  --color-rojo-50: #fff5f3;
+  --color-rojo-200: #fbc2b3;
+  --color-rojo-700: #a92400;
+  --color-rojo-800: #791a00;
+  --color-rojo-900: #491000;
+
+  --color-azul-50: #f5fbfc;
+  --color-azul-200: #b3e2e9;
+  --color-azul-700: #005f6d;
+  --color-azul-900: #002024;
+
+  --font-sans: 'Inter Variable', 'Inter', system-ui, sans-serif;
+
+  --radius-sm: 4px;
+  --radius-md: 8px;
+  --radius-lg: 12px;
+  --radius-xl: 16px;
+}
+
+@layer base {
+  body {
+    @apply bg-gris-100 font-sans text-base text-bosque-900 antialiased;
+  }
+
+  button:not(:disabled),
+  [role='button'] {
+    cursor: pointer;
+  }
+
+  :focus-visible {
+    outline: 2px solid var(--color-bosque-500);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    ::before,
+    ::after {
+      animation-duration: 0.01ms !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
