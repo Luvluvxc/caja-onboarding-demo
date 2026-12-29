@@ -3,6 +3,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { useState } from 'react'
 import { useNavigate } from 'react-router'
 import {
+  elegirResultado,
   guardarOpciones,
   leerOpciones,
   reiniciar,
@@ -50,8 +51,15 @@ function Contenido({ alCerrar }: { alCerrar: () => void }) {
   const [enCurso, setEnCurso] = useState<'' | 'llenar' | 'reiniciar'>('')
   const [error, setError] = useState('')
 
-  const cambiar = (cambio: Partial<typeof opciones>) => {
-    guardarOpciones(cambio)
+  const enviada = solicitud.fase !== 'conformacion'
+
+  const elegir = async (resultado: ResultadoRevision) => {
+    await actualizar(elegirResultado(resultado))
+    setOpciones(leerOpciones())
+  }
+
+  const cambiarEnvio = (fallarEnvio: boolean) => {
+    guardarOpciones({ fallarEnvio })
     setOpciones(leerOpciones())
   }
 
@@ -75,15 +83,24 @@ function Contenido({ alCerrar }: { alCerrar: () => void }) {
           No es parte del producto. Sirve para mostrar casos que en el sistema real decide el back.
         </p>
 
-        <fieldset>
+        {enviada && (
+          <Aviso modo="info" titulo="Esta solicitud ya se envió">
+            <p>Para probar otro caso, llena los datos de ejemplo o empieza de cero.</p>
+          </Aviso>
+        )}
+
+        <fieldset disabled={enviada || enCurso !== ''} className="disabled:text-gris-700">
           <legend className="mb-1 font-semibold">La próxima revisión de documentos</legend>
+          <p className="text-sm text-gris-700">
+            Se ve en Documentos, al tocar "Revisar documentación".
+          </p>
           {RESULTADOS.map(([valor, texto]) => (
             <label key={valor} className="flex min-h-12 cursor-pointer items-center gap-3">
               <input
                 type="radio"
                 name="resultado"
                 checked={opciones.resultado === valor}
-                onChange={() => cambiar({ resultado: valor })}
+                onChange={() => void elegir(valor)}
                 className="size-5 accent-bosque-500"
               />
               {texto}
@@ -93,9 +110,13 @@ function Contenido({ alCerrar }: { alCerrar: () => void }) {
 
         <Casilla
           checked={opciones.fallarEnvio}
-          onChange={(evento) => cambiar({ fallarEnvio: evento.target.checked })}
+          disabled={enviada || enCurso !== ''}
+          onChange={(evento) => cambiarEnvio(evento.target.checked)}
         >
           El próximo envío falla
+          <span className="block text-sm text-gris-700">
+            Se ve en Resumen, al tocar "Aceptar y enviar solicitud".
+          </span>
         </Casilla>
 
         {error && <Aviso modo="error" titulo={error} />}

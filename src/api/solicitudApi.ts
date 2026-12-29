@@ -174,7 +174,7 @@ export const revisarDocumentos = async () => {
     })
   })
   // El problema se muestra una vez: al reemplazar el archivo, la siguiente revisión pasa.
-  elegirResultado('correcta')
+  guardarOpciones({ resultado: 'correcta' })
   return solicitud
 }
 
@@ -249,7 +249,23 @@ export const leerOpciones = (): Opciones => ({
 export const guardarOpciones = (cambio: Partial<Opciones>) =>
   localStorage.setItem(CLAVE_OPCIONES, JSON.stringify({ ...leerOpciones(), ...cambio }))
 
-const elegirResultado = (resultado: ResultadoRevision) => guardarOpciones({ resultado })
+/**
+ * Elige qué dirá la próxima revisión. Si los documentos ya se habían revisado,
+ * vuelven a "cargado" para que se puedan revisar otra vez.
+ */
+export const elegirResultado = async (resultado: ResultadoRevision) => {
+  guardarOpciones({ resultado })
+  if (!leer().documentos.some(({ estado }) => estado === 'validado' || estado === 'observado')) {
+    return leer()
+  }
+  return modificar(`Demo: la próxima revisión será ${resultado}`, (solicitud) => {
+    solicitud.documentos = solicitud.documentos.map((documento) =>
+      documento.archivos.length > 0
+        ? { ...documento, estado: 'cargado', observacion: undefined }
+        : documento,
+    )
+  })
+}
 
 const leerEscenario = () => {
   const { resultado } = leerOpciones()
