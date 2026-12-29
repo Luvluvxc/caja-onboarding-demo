@@ -34,7 +34,9 @@ export function PanelDemo() {
         className="flex min-h-10 items-center gap-2 rounded-md border border-white px-3 text-sm font-bold hover:bg-white/10 focus-visible:outline-white"
       >
         <FontAwesomeIcon icon={faSliders} />
-        Opciones<span className="max-sm:sr-only"> de la demo</span>
+        <span>
+          Opciones<span className="max-sm:sr-only"> de la demo</span>
+        </span>
       </button>
       {abierto && <Contenido alCerrar={() => setAbierto(false)} />}
     </>

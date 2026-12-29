@@ -2,6 +2,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 import { faCheck, type IconDefinition } from '@fortawesome/free-solid-svg-icons'
 import { useEffect, useRef } from 'react'
 import type { ReactNode } from 'react'
+import { Logo } from './Logo'
 import { PanelDemo } from '../demo/PanelDemo'
 
 const PASOS = ['Datos personales', 'Datos del negocio', 'Documentos', 'Referencias']
@@ -9,8 +10,8 @@ const PASOS = ['Datos personales', 'Datos del negocio', 'Documentos', 'Referenci
 function Encabezado() {
   return (
     <header className="relative overflow-hidden bg-bosque-500 text-white">
-      <div className="relative z-10 mx-auto flex h-16 max-w-6xl items-center gap-4 px-4 sm:px-6">
-        <span className="text-xl font-bold">Caja Banrural</span>
+      <div className="relative z-10 mx-auto flex h-20 max-w-6xl items-center gap-4 px-4 sm:px-6">
+        <Logo />
         <PanelDemo />
       </div>
       {/* Curvas de los mockups. Son decoración, por eso se ocultan al lector de pantalla. */}
@@ -18,7 +19,7 @@ function Encabezado() {
         aria-hidden="true"
         viewBox="0 0 400 64"
         preserveAspectRatio="xMaxYMid slice"
-        className="absolute inset-y-0 right-0 h-full w-24 sm:w-96"
+        className="absolute inset-y-0 right-0 hidden h-full w-96 sm:block"
       >
         <path d="M60 64C150 60 230 34 300 0h60C290 40 200 64 120 64Z" className="fill-lomas-500" />
         <path d="M120 64C200 64 290 40 360 0h22C320 42 240 64 170 64Z" className="fill-maiz-500" />
