@@ -12,7 +12,7 @@ export function Enviada() {
   const [copia, setCopia] = useState<'' | 'lista' | 'fallo'>('')
   const { envio } = solicitud
 
-  if (!envio) return <Navigate to="/resumen" replace />
+  if (!envio) return <Navigate to="/documentos" replace />
 
   const copiar = async () => {
     try {
