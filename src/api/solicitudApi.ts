@@ -256,9 +256,9 @@ const leerEscenario = () => {
   return { resultado, observaciones: ESCENARIOS[resultado] }
 }
 
+/** Conserva las opciones elegidas: se pueden marcar antes o después de llenar los datos. */
 export const reiniciar = async (tipoPersona: TipoPersona = 'individual') => {
   await borrarTodo()
-  localStorage.removeItem(CLAVE_OPCIONES)
   const nueva = solicitudInicial(tipoPersona)
   localStorage.setItem(CLAVE, JSON.stringify(nueva))
   return nueva
